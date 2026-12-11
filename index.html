@@ -686,6 +686,10 @@ if('FaceDetector' in window){$('p-auto').hidden=false;$('p-auto').addEventListen
 
 /* ---------- Start ---------- */
 syncSheet();setLevel(lvl);setSource(sample(),'Beispiel',true);
+/* eigene Beispielbilder: liegen beispiel-1.jpg bis beispiel-3.jpg bei der Seite, kommen sie statt der Zeichnung in die Fotoleiste */
+(function(){var got=[];['beispiel-3.jpg'].reduce(function(pr,u,i){return pr.then(function(){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()})
+  .then(function(b){var en={blob:b,name:'Beispiel '+(i+1),raw:false,fix:0,demo:true};return decodeEntry(en).then(function(img){en.thumb=thumbOf(img);if(img.close)img.close();got.push(en)})}).catch(function(){})})},Promise.resolve())
+  .then(function(){if(!got.length||PH.length||!S.demo)return;got.forEach(function(e){PH.push(e)});show(0)})})();
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 if(window.ResizeObserver)new ResizeObserver(function(){kick()}).observe(stg);else window.addEventListener('resize',kick);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kick);
