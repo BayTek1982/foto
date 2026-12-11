@@ -688,8 +688,10 @@ if('FaceDetector' in window){$('p-auto').hidden=false;$('p-auto').addEventListen
 /* ---------- Start ---------- */
 syncSheet();setLevel(lvl);setSource(sample(),'Beispiel',true);
 /* eigene Beispielbilder: liegen beispiel-1.jpg bis beispiel-3.jpg bei der Seite, kommen sie statt der Zeichnung in die Fotoleiste */
+/* fertig ausgerichteter Passbild-Ausschnitt für das Beispielbild: Größe, Mitte x, Mitte y */
+var PRE={'beispiel-3.jpg':[1.17,.5,.432],'beispiel-4.jpg':[1.17,.5,.432]};
 (function(){var got=[];['beispiel-4.jpg'].reduce(function(pr,u,i){return pr.then(function(){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.blob()})
-  .then(function(b){var en={blob:b,name:'Beispiel '+(i+1),raw:false,fix:0,demo:true};return decodeEntry(en).then(function(img){en.thumb=thumbOf(img);if(img.close)img.close();got.push(en)})}).catch(function(){})})},Promise.resolve())
+  .then(function(b){var en={blob:b,name:'Beispiel '+(i+1),raw:false,fix:0,demo:true};var pv=PRE[u];if(pv)en.st={A:{},G:{rot:0,flip:false,angle:0,aspect:0,zoom:1,cx:.5,cy:.5},P:{zoom:pv[0],ang:0,cx:pv[1],cy:pv[2]}};return decodeEntry(en).then(function(img){en.thumb=thumbOf(img);if(img.close)img.close();got.push(en)})}).catch(function(){})})},Promise.resolve())
   .then(function(){if(!got.length||PH.length||!S.demo)return;got.forEach(function(e){PH.push(e)});show(0)})})();
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 if(window.ResizeObserver)new ResizeObserver(function(){kick()}).observe(stg);else window.addEventListener('resize',kick);
